@@ -19,6 +19,8 @@
     return navbar_offset;
   }
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   /**
    * Responsive hash scrolling.
    * Check for a URL hash as an anchor.
@@ -39,7 +41,7 @@
       $('body').addClass('scrolling');
       $('html, body').animate({
         scrollTop: elementOffset
-      }, 600, function () {
+      }, reducedMotion.matches ? 0 : 600, function () {
         $('body').removeClass('scrolling');
       });
     } else {
@@ -92,7 +94,7 @@
 
       $('html, body').animate({
         scrollTop: elementOffset
-      }, 800);
+      }, reducedMotion.matches ? 0 : 800);
     }
   });
 
@@ -128,6 +130,7 @@
   // Initialise Isotope.
   $grid_pubs.isotope({
     itemSelector: '.isotope-item',
+    transitionDuration: reducedMotion.matches ? 0 : '180ms',
     percentPosition: true,
     masonry: {
       // Use Bootstrap compatible grid layout.
@@ -693,7 +696,7 @@
       event.preventDefault();
       $('html, body').animate({
         'scrollTop': 0
-      }, 800, function () {
+      }, reducedMotion.matches ? 0 : 800, function () {
         window.location.hash = "";
       });
     });
@@ -711,6 +714,10 @@
           $('.js-download-cite').attr('href', filename);
         }
       });
+      // Bootstrap moves focus into the dialog to handle Escape.
+      modal.attr({'tabindex': '-1', 'aria-labelledby': 'citation-title'});
+      modal.find('.modal-title').attr('id', 'citation-title');
+      modal.one('hidden.bs.modal', () => this.focus({preventScroll: true}));
       modal.modal('show');
     });
 
