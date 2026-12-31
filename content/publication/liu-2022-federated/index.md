@@ -1,5 +1,5 @@
 ---
-title: "CPS Attack Detection under Limited Local Information in Cyber Security: A Multi-node Multi-class Classification Ensemble Approach"
+title: "CPS Attack Detection under Limited Local Information in Cyber Security: An Ensemble Multi-Node Multi-Class Classification Approach"
 date: 2024-01-09
 authors: ["Junyi Liu", "Yifu Tang", "Haimeng Zhao", "Xieheng Wang", "Fangyu Li", "Jingyi Zhang"]
 link_authors: false

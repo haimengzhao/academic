@@ -1,0 +1,20 @@
+<div class="row">
+  <div class="col-12 col-lg-4 section-heading">
+    <h1>{{ .page.Title }}</h1>
+  </div>
+  <div class="col-12 col-lg-8">
+    {{ range .page.Params.content.papers }}
+      {{ with site.GetPage (printf "/publication/%s" .) }}
+        {{ partial "li_citation" . }}
+      {{ else }}
+        {{ errorf "Selected publication not found: %s" . }}
+      {{ end }}
+    {{ end }}
+    <div class="see-all">
+      <a href="{{ "/publication/" | relLangURL }}">
+        {{ i18n "more_publications" | default "See all publications" }}
+        <i class="fas fa-angle-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</div>
